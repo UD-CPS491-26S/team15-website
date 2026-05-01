@@ -3,630 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Turtle Up | Team 15</title>
-
-  <!-- Tailwind CDN -->
+  <title>Turtle Up | CPS 491 Capstone</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+<body class="min-h-screen bg-slate-900 text-slate-200 font-sans">
 
-<body class="min-h-screen bg-slate-900 text-slate-200 text-center font-sans">
-
-  <!-- Top Navigation -->
   <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-      <a href="#top" class="text-sky-400 font-bold text-xl">
-        Turtle Up
-      </a>
-
-      <div class="flex flex-wrap justify-center gap-3 text-sm">
-        <a href="#team" class="text-slate-300 hover:text-sky-400 transition">Team</a>
-        <a href="#game-demo" class="text-slate-300 hover:text-sky-400 transition">Play</a>
-        <a href="#demo-video" class="text-slate-300 hover:text-sky-400 transition">Video</a>
-        <a href="#minigames" class="text-slate-300 hover:text-sky-400 transition">Minigames</a>
-        <a href="#background" class="text-slate-300 hover:text-sky-400 transition">Background</a>
-        <a href="#sponsor" class="text-slate-300 hover:text-sky-400 transition">Sponsor</a>
-        <a href="#tech-stack" class="text-slate-300 hover:text-sky-400 transition">Tech</a>
-        <a href="#development-progress" class="text-slate-300 hover:text-sky-400 transition">Sprints</a>
-        <a href="#how-to-play" class="text-slate-300 hover:text-sky-400 transition">Guide</a>
+      <a href="index.html" class="text-sky-400 font-bold text-xl">Turtle Up</a>
+      <div class="flex flex-wrap justify-center gap-4 text-sm">
+        <a href="index.html" class="text-sky-400 font-semibold">Home</a>
+        <a href="index.html#game-demo" class="text-slate-300 hover:text-sky-400 transition">Play</a>
+        <a href="minigames.html" class="text-slate-300 hover:text-sky-400 transition">Minigames</a>
+        <a href="architecture.html" class="text-slate-300 hover:text-sky-400 transition">Architecture</a>
+        <a href="documentation.html" class="text-slate-300 hover:text-sky-400 transition">Documentation</a>
+        <a href="sponsor.html" class="text-slate-300 hover:text-sky-400 transition">Sponsor</a>
+        <a href="team.html" class="text-slate-300 hover:text-sky-400 transition">Team</a>
+        <a href="progress.html" class="text-slate-300 hover:text-sky-400 transition">Progress</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header id="top" class="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900">
-    <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-      CPS 491 Capstone II · Team 15
+  <header id="top" class="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-center">
+    <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">CPS 491 Capstone II &middot; Team 15</p>
+    <h1 class="text-5xl md:text-7xl font-bold text-sky-400 mb-6">Turtle Up</h1>
+    <p class="text-xl md:text-2xl text-slate-300 max-w-4xl leading-relaxed mb-4">
+      Turtle Up is a 2D Godot game about sea turtle conservation. Players move through an island map and complete short mini-games about habitat balance, pollution, poaching, and hatchling safety.
     </p>
-
-    <h1 class="text-5xl md:text-7xl font-bold text-sky-400 mb-6">
-      Turtle Up
-    </h1>
-
-    <p class="text-xl md:text-2xl text-slate-300 max-w-4xl leading-relaxed">
-      A 2D conservation game built in Godot where players complete short turtle-themed
-      mini-games about habitat balance, poaching, pollution, and hatchling safety.
+    <p class="text-sm text-slate-500 max-w-4xl mb-10">
+      Current presentation build: Godot 4.6, GDScript, Aseprite, GitHub Pages, and Tailwind CSS.
     </p>
-
-    <p class="mt-6 text-sm text-slate-500">
-      Built with Godot 4.6, GDScript, Aseprite, GitHub, and Tailwind CSS.
-    </p>
-
-    <div class="mt-10 flex flex-col sm:flex-row flex-wrap justify-center gap-4">
-      <a href="#team"
-         class="px-8 py-3 rounded-full bg-sky-400 text-slate-950 font-semibold hover:bg-sky-300 transition">
-        Meet the Team
-      </a>
-
-      <a href="#game-demo"
-         class="px-8 py-3 rounded-full border border-sky-400 text-sky-400 font-semibold hover:bg-sky-400 hover:text-slate-950 transition">
-        Play Demo
-      </a>
-
-      <a href="#minigames"
-         class="px-8 py-3 rounded-full border border-slate-500 text-slate-300 font-semibold hover:bg-slate-700 transition">
-        View Minigames
-      </a>
+    <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
+      <a href="#game-demo" class="px-8 py-3 rounded-full bg-sky-400 text-slate-950 font-semibold hover:bg-sky-300 transition">Play Build</a>
+      <a href="minigames.html" class="px-8 py-3 rounded-full border border-sky-400 text-sky-400 font-semibold hover:bg-sky-400 hover:text-slate-950 transition">Mini-Games</a>
+      <a href="architecture.html" class="px-8 py-3 rounded-full border border-slate-500 text-slate-300 font-semibold hover:bg-slate-700 transition">Project Structure</a>
     </div>
   </header>
 
-  <!-- Team Members -->
-  <section id="team" class="py-20 px-6 bg-slate-950">
-    <div class="max-w-7xl mx-auto">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Meet the Team
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-6 text-white">
-        Team 15
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed text-lg mb-12 max-w-4xl mx-auto">
-        Each team member led one major mini-game while also contributing to integration,
-        testing, documentation, and presentation preparation.
-      </p>
-
-      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-
-        <!-- Andrew -->
-        <div class="bg-slate-800 p-6 rounded-2xl text-center shadow-lg border border-slate-700 h-full min-h-[340px] flex flex-col items-center">
-          <img src="images/andrew.jpg"
-               alt="Andrew Rasey"
-               class="w-32 h-32 rounded-full mx-auto mb-5 object-cover object-top border-2 border-sky-400/50">
-          <div class="flex flex-col flex-grow justify-start">
-            <h3 class="text-xl font-semibold text-sky-400">Andrew Rasey</h3>
-            <p class="text-slate-400 mt-2">Developer</p>
-            <p class="text-slate-500 mt-3 text-sm">
-              Surf's Up / Map Integration
-            </p>
-          </div>
-        </div>
-
-        <!-- Danielle -->
-        <div class="bg-slate-800 p-6 rounded-2xl text-center shadow-lg border border-slate-700 h-full min-h-[340px] flex flex-col items-center">
-          <img src="images/danny.jpg"
-               alt="Danielle Taylor"
-               class="w-32 h-32 rounded-full mx-auto mb-5 object-cover object-center border-2 border-sky-400/50">
-          <div class="flex flex-col flex-grow justify-start">
-            <h3 class="text-xl font-semibold text-sky-400">Danielle Taylor</h3>
-            <p class="text-slate-400 mt-2">Developer</p>
-            <p class="text-slate-500 mt-3 text-sm">
-              Habitat Haven
-            </p>
-          </div>
-        </div>
-
-        <!-- Destiny -->
-        <div class="bg-slate-800 p-6 rounded-2xl text-center shadow-lg border border-slate-700 h-full min-h-[340px] flex flex-col items-center">
-          <img src="images/destiny.jpg"
-               alt="Destiny Rodgers"
-               class="w-32 h-32 rounded-full mx-auto mb-5 object-cover object-top border-2 border-sky-400/50">
-          <div class="flex flex-col flex-grow justify-start">
-            <h3 class="text-xl font-semibold text-sky-400">Destiny Rodgers</h3>
-            <p class="text-slate-400 mt-2">Developer</p>
-            <p class="text-slate-500 mt-3 text-sm">
-              Clean Machine
-            </p>
-          </div>
-        </div>
-
-        <!-- Jason -->
-        <div class="bg-slate-800 p-6 rounded-2xl text-center shadow-lg border border-slate-700 h-full min-h-[340px] flex flex-col items-center">
-          <img src="images/jason.jpg"
-               alt="Jason Cao"
-               class="w-32 h-32 rounded-full mx-auto mb-5 object-cover object-center border-2 border-sky-400/50">
-          <div class="flex flex-col flex-grow justify-start">
-            <h3 class="text-xl font-semibold text-sky-400">Jason Cao</h3>
-            <p class="text-slate-400 mt-2">Developer</p>
-            <p class="text-slate-500 mt-3 text-sm">
-              Hatchling Dash
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Game Demo Section -->
-  <section id="game-demo" class="py-20 px-6 bg-slate-900">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Playable Build
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        Play Our Current Turtle Up Demo
-      </h2>
-
+  <section id="game-demo" class="py-20 px-6 bg-slate-900 text-center">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">Current Web Build</p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">Play Turtle Up in the Browser</h2>
       <p class="text-slate-300 leading-relaxed text-lg mb-8 max-w-4xl mx-auto">
-        This is the version prepared for our final CPS 491 presentation. It includes
-        the island map, playable mini-games, progression flow, and trophy-based completion.
+        This is the web export we are using for the capstone presentation. It includes the island map, mini-game scenes, and the current progress flow.
       </p>
 
-      <!-- Current Build Status -->
       <div class="grid gap-4 md:grid-cols-3 text-left mb-8">
         <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
-          <p class="text-sky-400 font-semibold">Current Build</p>
-          <p class="text-slate-300 text-sm mt-1">Final presentation version</p>
+          <p class="text-sky-400 font-semibold">Build Type</p>
+          <p class="text-slate-300 text-sm mt-1">Godot HTML5 export</p>
         </div>
-
         <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
-          <p class="text-sky-400 font-semibold">Game Engine</p>
-          <p class="text-slate-300 text-sm mt-1">Godot 4.6 web export</p>
+          <p class="text-sky-400 font-semibold">Main Hub</p>
+          <p class="text-slate-300 text-sm mt-1">Island map with mini-game entrances</p>
         </div>
-
         <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
-          <p class="text-sky-400 font-semibold">Project Focus</p>
-          <p class="text-slate-300 text-sm mt-1">Education, accessibility, conservation</p>
+          <p class="text-sky-400 font-semibold">Status</p>
+          <p class="text-slate-300 text-sm mt-1">Presentation build, still being updated</p>
         </div>
       </div>
 
-      <div class="bg-slate-950 border border-sky-400/30 rounded-2xl p-4 shadow-2xl">
+      <div class="bg-slate-950 border border-sky-400/30 rounded-2xl p-4 shadow-2xl mb-6">
         <iframe
           src="game/game.html"
-          title="Turtle Up Game Demo"
+          title="Turtle Up game demo"
           class="w-full h-[650px] rounded-xl bg-black border-0"
           allowfullscreen>
         </iframe>
       </div>
 
-      <p class="text-slate-400 mt-6">
-        If the embedded game does not load,
-        <a href="game/game.html" target="_blank" class="text-sky-400 underline hover:text-sky-300">
-          open the demo in a new tab
-        </a>.
-      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="game/game.html" target="_blank" class="px-6 py-3 rounded-lg bg-sky-400 text-slate-950 font-semibold hover:bg-sky-300 transition">
+          Open Game in New Tab
+        </a>
+        <a href="https://drive.google.com/file/d/1wTCXqYqF0zm9sQ-sSa38bQIPh-kajYJ0/view?usp=drive_link" target="_blank" class="px-6 py-3 rounded-lg border border-sky-400 text-sky-400 font-semibold hover:bg-sky-400 hover:text-slate-950 transition">
+          Open Demo Video
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Demo Video Section -->
-  <section id="demo-video" class="py-20 px-6 bg-slate-950">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Demo Video
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        Watch the Game Walkthrough
-      </h2>
-
+  <section id="demo-video" class="py-20 px-6 bg-slate-950 text-center">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">Demo Walkthrough</p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">Watch the Current Build</h2>
       <p class="text-slate-300 leading-relaxed text-lg mb-8 max-w-4xl mx-auto">
-        The walkthrough shows the current build in a controlled format, including island
-        navigation, mini-game transitions, and our conservation-focused gameplay.
+        The video shows the island map, mini-game transitions, and the main conservation themes without needing to run the build locally.
       </p>
+
+      <div class="mb-8">
+        <a href="https://drive.google.com/file/d/1wTCXqYqF0zm9sQ-sSa38bQIPh-kajYJ0/view?usp=drive_link" target="_blank" class="inline-block px-8 py-3 bg-sky-400 text-slate-950 font-semibold rounded-lg hover:bg-sky-300 transition">
+          Watch Demo Video (Direct Link)
+        </a>
+      </div>
 
       <div class="bg-slate-900 border border-sky-400/30 rounded-2xl p-4 shadow-2xl">
         <iframe
           class="w-full h-[500px] rounded-xl border-0 bg-black"
           src="https://drive.google.com/file/d/1wTCXqYqF0zm9sQ-sSa38bQIPh-kajYJ0/preview"
-          title="Turtle Up Demo Video"
+          title="Turtle Up demo video"
           allow="autoplay; encrypted-media"
           allowfullscreen>
         </iframe>
       </div>
-
-      <p class="text-slate-400 mt-6">
-        If the video does not load,
-        <a href="https://drive.google.com/file/d/1wTCXqYqF0zm9sQ-sSa38bQIPh-kajYJ0/view?usp=drive_link"
-           target="_blank"
-           class="text-sky-400 underline hover:text-sky-300">
-          open the demo video here
-        </a>.
-      </p>
     </div>
   </section>
 
-  <!-- Minigames Overview -->
-  <section id="minigames" class="py-20 px-6 bg-slate-900">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Four Conservation Mini-Games
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        What Players Do in Turtle Up
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed text-lg mb-12 max-w-4xl mx-auto">
-        Turtle Up is organized around four short mini-games connected through an island map.
-        Each game focuses on a different environmental challenge while keeping controls simple
-        and instructions mostly visual.
-      </p>
-
-      <div class="grid gap-8 md:grid-cols-2">
-
-        <!-- Habitat Haven -->
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 text-left">
-          <div class="text-4xl mb-4">🐠</div>
-
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Habitat Haven
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed mb-4">
-            Habitat Haven is a grid-based habitat puzzle. Players place ocean creatures
-            and environmental items while following adjacency rules.
-          </p>
-
-          <ul class="list-disc list-inside text-slate-400 space-y-2">
-            <li>Focuses on habitat balance and ecosystem relationships.</li>
-            <li>Uses placement rules to make players think spatially.</li>
-            <li>Represents the idea that organisms and resources affect one another.</li>
-          </ul>
-        </div>
-
-        <!-- Surf's Up -->
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 text-left">
-          <div class="text-4xl mb-4">🌊</div>
-
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Surf's Up
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed mb-4">
-            Surf's Up follows a turtle moving through the ocean while the player avoids
-            obstacles, uses movement abilities, and tracks progress toward the finish.
-          </p>
-
-          <ul class="list-disc list-inside text-slate-400 space-y-2">
-            <li>Focuses on poaching and unsafe travel paths.</li>
-            <li>Includes movement actions such as dodging, diving, jumping, and speeding up.</li>
-            <li>Uses progress and score systems to reward careful play.</li>
-          </ul>
-        </div>
-
-        <!-- Clean Machine -->
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 text-left">
-          <div class="text-4xl mb-4">♻️</div>
-
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Clean Machine
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed mb-4">
-            Clean Machine is a beach cleanup sorting game. Players move left and right
-            to catch falling items with the correct trash or recycling bin mode.
-          </p>
-
-          <ul class="list-disc list-inside text-slate-400 space-y-2">
-            <li>Focuses on pollution and human waste near turtle habitats.</li>
-            <li>Uses simple left and right movement for accessibility.</li>
-            <li>Connects score and success to keeping the beach clean.</li>
-          </ul>
-        </div>
-
-        <!-- Hatchling Dash -->
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 text-left">
-          <div class="text-4xl mb-4">🐢</div>
-
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Hatchling Dash
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed mb-4">
-            Hatchling Dash is a Frogger-style mini-game where players guide a baby turtle
-            from the nest to the ocean while avoiding beach and human-made hazards.
-          </p>
-
-          <ul class="list-disc list-inside text-slate-400 space-y-2">
-            <li>Uses grid-step movement for readable timing.</li>
-            <li>Includes hazards such as crabs, trash, people, animals, and vehicles.</li>
-            <li>Focuses on the dangers hatchlings face while reaching the ocean.</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Background -->
-  <section id="background" class="py-20 px-6 bg-slate-800">
-    <div class="max-w-5xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Project Background
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        Why We Built Turtle Up
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed text-lg">
-        Turtle Up was built as an educational game for sea turtle conservation.
-        Instead of relying heavily on text, the game uses short challenges, simple controls,
-        visual feedback, and an island-based structure to help players learn through play.
-        Completing mini-games earns trophies that represent stewardship and environmental
-        responsibility.
-      </p>
-    </div>
-  </section>
-
-  <!-- Sponsor Section -->
-  <section id="sponsor" class="py-20 px-6 bg-slate-950">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Project Sponsor
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-10">
-        In Collaboration with Dr. Brion
-      </h2>
-
-      <div class="grid gap-10 md:grid-cols-[280px_1fr] items-center text-left">
-
-        <!-- Sponsor Image -->
-        <div class="flex justify-center">
-          <img src="images/sponsor.jpg"
-               alt="Dr. Brion"
-               class="w-56 h-56 rounded-2xl object-cover border-2 border-sky-400/50 shadow-2xl">
-        </div>
-
-        <!-- Sponsor Summary -->
-        <div>
-          <p class="text-slate-300 leading-relaxed text-lg mb-6">
-            Our project sponsor, Dr. Brion, is an Associate Professor at the University of Dayton
-            in the School of Education and Health Sciences. Her work focuses on educational
-            leadership, international development, equity and social justice in education, adult
-            learning, and leadership in diverse communities.
-          </p>
-
-          <p class="text-slate-300 leading-relaxed text-lg">
-            Her background helped guide Turtle Up toward an accessible, educational,
-            and globally aware game experience built around visual learning, simple controls,
-            and conservation awareness.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-3 text-left mt-12">
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            Education & Leadership
-          </h3>
-          <p class="text-slate-300">
-            Dr. Brion teaches and researches leadership, applied research,
-            intercultural proficiency, and school improvement.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            Global Perspective
-          </h3>
-          <p class="text-slate-300">
-            Her international work and research connected to Ghana helped shape
-            the project's focus on conservation education for a global audience.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            Accessible Learning
-          </h3>
-          <p class="text-slate-300">
-            Her focus on equity, social justice, and diverse communities influenced
-            our use of visual cues, simple controls, and minimal text.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Stack Section -->
-  <section id="tech-stack" class="py-20 px-6 bg-slate-900">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Technical Details
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        Tools and Technologies
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed text-lg mb-12 max-w-4xl mx-auto">
-        The project was built as a Godot game with modular scenes for each mini-game,
-        then exported to the web and embedded into this public-facing site.
-      </p>
-
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 text-left">
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">Godot 4.6</h3>
-          <p class="text-slate-300">
-            Used as the main game engine for scenes, UI, physics, collisions, and web export.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">GDScript</h3>
-          <p class="text-slate-300">
-            Used to implement player movement, minigame logic, hazards, scoring, and progression.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">Aseprite</h3>
-          <p class="text-slate-300">
-            Used for pixel art assets, visual polish, sprites, icons, and game interface elements.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">GitHub</h3>
-          <p class="text-slate-300">
-            Used for version control, team branches, pull requests, website source, and deployment.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">Tailwind CSS</h3>
-          <p class="text-slate-300">
-            Used to style the public-facing website quickly with responsive layouts.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">HTML</h3>
-          <p class="text-slate-300">
-            Used to structure the public website, embed the game build, and present project details.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">Web Export</h3>
-          <p class="text-slate-300">
-            The Godot project was exported as a browser-playable build and embedded on this page.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">Trello / Discord</h3>
-          <p class="text-slate-300">
-            Used for planning, task tracking, team updates, meeting notes, and communication.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Development Progress -->
-  <section id="development-progress" class="py-20 px-6 bg-slate-800">
-    <div class="max-w-6xl mx-auto text-center">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Sprint Details
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
-        From Prototype to Integrated Game
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed text-lg mb-12 max-w-4xl mx-auto">
-        Across the semester, our team moved from individual Godot practice demos
-        into a connected Turtle Up experience with four mini-games, a main island map,
-        shared navigation, progression tracking, and trophy-based completion.
+  <section class="py-20 px-6 bg-slate-900 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">Project Materials</p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">What This Site Includes</h2>
+      <p class="text-slate-300 leading-relaxed text-lg mb-8">
+        This website brings together the playable browser build, demo video, project structure, and documentation for review and future development.
       </p>
 
       <div class="grid gap-6 md:grid-cols-3 text-left">
-
-        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Month 1
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed">
-            Established the Godot project, practiced with platformer demos, created early
-            scene structures, and planned a modular mini-game architecture.
-          </p>
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+          <h3 class="text-xl font-semibold text-sky-400 mb-3">Game Build</h3>
+          <p class="text-slate-300">A browser version exported from Godot and hosted from this static site.</p>
         </div>
-
-        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Month 2
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed">
-            Defined the four conservation mini-games, connected them through the island
-            map concept, and assigned each game to a specific environmental theme.
-          </p>
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+          <h3 class="text-xl font-semibold text-sky-400 mb-3">Project Structure</h3>
+          <p class="text-slate-300">Notes on the island map, mini-game scenes, and how the pieces connect.</p>
         </div>
-
-        <div class="bg-slate-900 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-2xl font-semibold text-sky-400 mb-3">
-            Month 3
-          </h3>
-
-          <p class="text-slate-300 leading-relaxed">
-            Integrated the mini-games into the main map, improved shared controls and UI,
-            continued gameplay polish, and prepared the final presentation build.
-          </p>
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+          <h3 class="text-xl font-semibold text-sky-400 mb-3">Setup Notes</h3>
+          <p class="text-slate-300">Basic information future students can use as a starting point.</p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- How to Play Section -->
-  <section id="how-to-play" class="py-20 px-6 bg-slate-950">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
-        Player Guide
-      </p>
-
-      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-10">
-        How to Play
-      </h2>
-
-      <div class="grid gap-6 md:grid-cols-3">
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            1. Choose an Island
-          </h3>
-          <p class="text-slate-300">
-            Start from the island map and select an available mini-game.
-            Each island represents a different turtle conservation challenge.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            2. Complete the Challenge
-          </h3>
-          <p class="text-slate-300">
-            Play through short challenges using simple controls, visual cues,
-            and conservation-themed objectives.
-          </p>
-        </div>
-
-        <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
-          <h3 class="text-xl font-semibold text-sky-400 mb-3">
-            3. Earn Trophies
-          </h3>
-          <p class="text-slate-300">
-            Completing mini-games unlocks progress and rewards the player with trophies
-            that represent environmental stewardship.
-          </p>
-        </div>
-
+  <section class="py-20 px-6 bg-slate-950 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-semibold text-white mb-8">Explore the Project</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <a href="minigames.html" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-sky-400 transition">
+          <h3 class="text-sky-400 font-semibold mb-2">Mini-Games</h3>
+          <p class="text-slate-400 text-sm">Short descriptions of the four games.</p>
+        </a>
+        <a href="architecture.html" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-sky-400 transition">
+          <h3 class="text-sky-400 font-semibold mb-2">Architecture</h3>
+          <p class="text-slate-400 text-sm">How the Godot project is organized.</p>
+        </a>
+        <a href="documentation.html" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-sky-400 transition">
+          <h3 class="text-sky-400 font-semibold mb-2">Documentation</h3>
+          <p class="text-slate-400 text-sm">Setup and web export notes.</p>
+        </a>
+        <a href="team.html" class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-sky-400 transition">
+          <h3 class="text-sky-400 font-semibold mb-2">Team</h3>
+          <p class="text-slate-400 text-sm">Who worked on each part.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="py-8 px-6 bg-slate-950 text-slate-500">
     <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
-      <p>© 2026 Team 15 · CPS 491 Capstone II · Turtle Up</p>
-
-      <a href="https://github.com/UD-CPS491-26S/team15-website"
-         target="_blank"
-         class="text-sky-400 hover:text-sky-300 underline">
-        Website Repository
-      </a>
-
-      <a href="https://github.com/UD-CPS491-26S/team15-code"
-         target="_blank"
-         class="text-sky-400 hover:text-sky-300 underline">
-        Game Repository
-      </a>
+      <p>&copy; 2026 Team 15 &middot; CPS 491 Capstone II &middot; Turtle Up</p>
+      <a href="https://github.com/UD-CPS491-26S/team15-website" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Website Repository</a>
+      <a href="https://github.com/UD-CPS491-26S/team15-code" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Game Repository</a>
     </div>
   </footer>
 

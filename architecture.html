@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture | Turtle Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-200 font-sans">
+
+  <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <a href="index.html" class="text-sky-400 font-bold text-xl">Turtle Up</a>
+      <div class="flex flex-wrap justify-center gap-4 text-sm">
+        <a href="index.html" class="text-slate-300 hover:text-sky-400 transition">Home</a>
+        <a href="index.html#game-demo" class="text-slate-300 hover:text-sky-400 transition">Play</a>
+        <a href="minigames.html" class="text-slate-300 hover:text-sky-400 transition">Minigames</a>
+        <a href="architecture.html" class="text-sky-400 font-semibold">Architecture</a>
+        <a href="documentation.html" class="text-slate-300 hover:text-sky-400 transition">Documentation</a>
+        <a href="sponsor.html" class="text-slate-300 hover:text-sky-400 transition">Sponsor</a>
+        <a href="team.html" class="text-slate-300 hover:text-sky-400 transition">Team</a>
+        <a href="progress.html" class="text-slate-300 hover:text-sky-400 transition">Progress</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="py-16 px-6 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-center">
+    <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">Project Structure</p>
+    <h1 class="text-5xl md:text-6xl font-bold text-sky-400 mb-6">Architecture Notes</h1>
+    <p class="text-xl text-slate-300 max-w-4xl mx-auto">
+      These notes explain how the current Godot project is organized for the island map and mini-game scenes.
+    </p>
+    <p class="text-slate-400 mt-4">The architecture notes are still being finalized and will be updated soon.</p>
+  </header>
+
+  <main class="py-10 px-6">
+    <div class="max-w-4xl mx-auto topic-list">
+      <details class="topic-dropdown" open>
+        <summary class="topic-toggle">
+          <span class="topic-title">Overview</span>
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="topic-content">
+          <p class="text-slate-300 leading-relaxed">
+            Turtle Up is split into separate Godot scenes. The island map works as the main hub, and each mini-game can be worked on without changing every other scene.
+          </p>
+        </div>
+      </details>
+
+      <details class="topic-dropdown">
+        <summary class="topic-toggle">
+          <span class="topic-title">Game Flow</span>
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="topic-content">
+          <p class="text-slate-300 leading-relaxed mb-4">The basic flow is:</p>
+          <p class="text-slate-300 leading-relaxed font-mono text-sm">
+            Island Map -> Mini-Game Scene -> Completion State -> Return to Island Map
+          </p>
+        </div>
+      </details>
+
+      <details class="topic-dropdown">
+        <summary class="topic-toggle">
+          <span class="topic-title">Mini-Game Scenes</span>
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="topic-content">
+          <p class="text-slate-300 leading-relaxed">
+            Each mini-game has its own scene, scripts, assets, and UI. Shared values are kept small so the mini-games do not need to know too much about each other.
+          </p>
+        </div>
+      </details>
+
+      <details class="topic-dropdown">
+        <summary class="topic-toggle">
+          <span class="topic-title">Adding a Mini-Game</span>
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="topic-content">
+          <ol class="list-decimal list-inside text-slate-300 space-y-2">
+            <li>Create a new scene folder in the Godot project.</li>
+            <li>Build the mini-game scene and its GDScript files.</li>
+            <li>Add any art, audio, or UI assets used by that scene.</li>
+            <li>Connect the scene to the island map.</li>
+            <li>Test that the player can return to the map after finishing.</li>
+            <li>Export a new web build when the change is ready for the site.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="topic-dropdown">
+        <summary class="topic-toggle">
+          <span class="topic-title">Web Export</span>
+          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="topic-content">
+          <p class="text-slate-300 leading-relaxed">
+            The browser build comes from Godot's web export. The exported files are copied into the website repository's <code class="text-sky-400">game/</code> folder so GitHub Pages can serve the game.
+          </p>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="py-8 px-6 bg-slate-950 text-slate-500">
+    <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
+      <p>&copy; 2026 Team 15 &middot; CPS 491 Capstone II &middot; Turtle Up</p>
+      <a href="https://github.com/UD-CPS491-26S/team15-website" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Website Repository</a>
+      <a href="https://github.com/UD-CPS491-26S/team15-code" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Game Repository</a>
+    </div>
+  </footer>
+
+</body>
+</html>
