@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Documentation | Turtle Up</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body class="min-h-screen bg-slate-950 text-slate-200 font-sans">
 
   <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-      <a href="index.html" class="text-sky-400 font-bold text-xl">Turtle Up</a>
+      <a href="index.html" class="text-sky-400 font-bold text-xl">
+        Turtle Up
+      </a>
+
       <div class="flex flex-wrap justify-center gap-4 text-sm">
         <a href="index.html" class="text-slate-300 hover:text-sky-400 transition">Home</a>
         <a href="index.html#game-demo" class="text-slate-300 hover:text-sky-400 transition">Play</a>
@@ -26,10 +32,17 @@
   </nav>
 
   <header class="py-16 px-6 text-center">
-    <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">Setup Notes</p>
-    <h1 class="text-5xl md:text-6xl font-bold text-sky-400 mb-6">Documentation</h1>
+    <p class="text-sky-400 font-semibold tracking-widest uppercase mb-4">
+      Setup Notes
+    </p>
+
+    <h1 class="text-5xl md:text-6xl font-bold text-sky-400 mb-6">
+      Documentation
+    </h1>
+
     <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
-      This page collects the setup and export notes we have for Turtle Up. The full documentation is still being finalized.
+      This page collects the setup, export, and handoff notes for Turtle Up.
+      These files give future students and reviewers a clear starting point for understanding the project.
     </p>
   </header>
 
@@ -37,84 +50,200 @@
     <div class="max-w-4xl mx-auto topic-list">
       <details class="topic-dropdown" open>
         <summary class="topic-toggle">
-          <span class="topic-title">Current State</span>
-          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </summary>
-        <div class="topic-content">
-          <p class="text-slate-300 leading-relaxed">
-            The game runs as a Godot project and as a web export in this repository. These notes are meant to help future students find the main files and continue from the current build.
-          </p>
-        </div>
-      </details>
-
-      <details class="topic-dropdown">
-        <summary class="topic-toggle">
           <span class="topic-title">Local Setup</span>
-          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </summary>
         <div class="topic-content">
           <ol class="list-decimal list-inside text-slate-300 space-y-2">
             <li>Clone the game repository from GitHub.</li>
-            <li>Open the project in Godot 4.6.</li>
+            <li>Open the project in Godot 4.6 or the project-approved Godot version.</li>
             <li>Check the scene folders for the island map and mini-games.</li>
-            <li>Run the project from Godot before making a new export.</li>
+            <li>Run the project from Godot before making a new web export.</li>
+            <li>Confirm that the main scene and mini-game scene paths are working.</li>
           </ol>
         </div>
       </details>
-
       <details class="topic-dropdown">
         <summary class="topic-toggle">
           <span class="topic-title">Web Export</span>
-          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </summary>
         <div class="topic-content">
           <ol class="list-decimal list-inside text-slate-300 space-y-2">
             <li>Open the Godot project.</li>
-            <li>Go to Project &gt; Export.</li>
+            <li>Go to <span class="text-sky-400">Project &gt; Export</span>.</li>
             <li>Select the web export preset.</li>
-            <li>Export the build into a temporary folder.</li>
-            <li>Copy the exported files into this website's <code class="text-sky-400">game/</code> folder.</li>
-            <li>Open <code class="text-sky-400">game/game.html</code> locally and test before pushing to GitHub Pages.</li>
+            <li>Export the build into a temporary folder first.</li>
+            <li>
+              Copy the exported files into the website repository’s
+              <code class="text-sky-400">game/</code> folder.
+            </li>
+            <li>
+              Test from the website repo using
+              <code class="text-sky-400">python -m http.server 8000</code>.
+            </li>
+            <li>
+              Open <code class="text-sky-400">http://localhost:8000/game/game.html</code>
+              and test before pushing to GitHub Pages.
+            </li>
           </ol>
         </div>
       </details>
-
       <details class="topic-dropdown">
         <summary class="topic-toggle">
           <span class="topic-title">Adding Mini-Games</span>
-          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="hamburger-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </summary>
         <div class="topic-content">
           <p class="text-slate-300 leading-relaxed mb-4">
-            New mini-games should be added as separate Godot scenes first. After that, connect the scene to the island map and test the return flow.
+            New mini-games should be added as separate Godot scenes first. This keeps
+            each mini-game mostly self-contained so future developers can update one part
+            of the project without reworking the whole game.
           </p>
-          <p class="text-slate-300 leading-relaxed">
-            The website only needs a new web export if the game files change.
-          </p>
+          <ol class="list-decimal list-inside text-slate-300 space-y-2">
+            <li>Create a new mini-game folder under the main scene structure.</li>
+            <li>Add the scene, scripts, assets, and UI inside that folder.</li>
+            <li>Register the mini-game with the island map or shared game data system.</li>
+            <li>Make sure the mini-game can return to the island map after completion.</li>
+            <li>Test the mini-game by itself and through the full map flow.</li>
+          </ol>
         </div>
       </details>
-
-      <details class="topic-dropdown">
-        <summary class="topic-toggle">
-          <span class="topic-title">Notes Still in Progress</span>
-          <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        </summary>
-        <div class="topic-content">
-          <ul class="list-disc list-inside text-slate-300 space-y-2">
-            <li>More exact scene names and file paths.</li>
-            <li>Final export checklist.</li>
-            <li>Known bugs or small issues in the current build.</li>
-          </ul>
+      <section class="mt-16">
+        <div class="text-center mb-6">
+          <p class="text-sky-400 font-semibold tracking-widest uppercase mb-2">
+            Handoff Files
+          </p>
+          <h2 class="text-3xl font-semibold text-white">
+            Project Documentation
+          </h2>
+          <p class="text-slate-400 mt-3">
+            These Markdown files are included for handoff and future developer reference.
+          </p>
         </div>
-      </details>
+        <div class="grid gap-4 md:grid-cols-2">
+          <a href="docs/project-overview.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Project Overview
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Project purpose, educational goals, target audience, and game structure.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/project-overview.md
+            </p>
+          </a>
+          <a href="docs/requirements.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Requirements
+            </h3>
+            <p class="text-slate-300 text-sm">
+              High-level, gameplay, accessibility, and technical requirements.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/requirements.md
+            </p>
+          </a>
+          <a href="docs/architecture.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Architecture Notes
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Notes on the island map, mini-game scenes, GameData, and progression structure.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/architecture.md
+            </p>
+          </a>
+          <a href="docs/minigames.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Mini-Games
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Details for Habitat Haven, Surf's Up, Clean Machine, and Hatchling Dash.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/minigames.md
+            </p>
+          </a>
+          <a href="docs/user-guide.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              User Guide
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Player-facing guide for starting the game, using the map, and playing each mini-game.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/user-guide.md
+            </p>
+          </a>
+          <a href="docs/sprint-history.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Sprint History
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Timeline of project progress from early Godot learning to integrated build.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/sprint-history.md
+            </p>
+          </a>
+          <a href="docs/team-contributions.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Team Contributions
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Summary of each team member's main work, smaller contributions, and final focus.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/team-contributions.md
+            </p>
+          </a>
+          <a href="docs/links.md" target="_blank"
+             class="block bg-slate-800 border border-slate-700 rounded-xl p-5 hover:border-sky-400 transition">
+            <h3 class="text-sky-400 font-semibold text-xl mb-2">
+              Project Links
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Repository, website, Trello, Google Drive, and demo-related links.
+            </p>
+            <p class="text-slate-500 text-xs font-mono mt-3">
+              docs/links.md
+            </p>
+          </a>
+        </div>
+      </section>
     </div>
   </main>
-
+  
   <footer class="py-8 px-6 bg-slate-950 text-slate-500 border-t border-slate-800">
     <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm">
       <p>&copy; 2026 Team 15 &middot; CPS 491 Capstone II &middot; Turtle Up</p>
-      <a href="https://github.com/UD-CPS491-26S/team15-website" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Website Repository</a>
-      <a href="https://github.com/UD-CPS491-26S/team15-code" target="_blank" class="text-sky-400 hover:text-sky-300 underline">Game Repository</a>
+
+      <a href="https://github.com/UD-CPS491-26S/team15-website"
+         target="_blank"
+         class="text-sky-400 hover:text-sky-300 underline">
+        Website Repository
+      </a>
+
+      <a href="https://github.com/UD-CPS491-26S/team15-code"
+         target="_blank"
+         class="text-sky-400 hover:text-sky-300 underline">
+        Game Repository
+      </a>
     </div>
   </footer>
 
